@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohit Yadav — Founding Engineer &amp; AI Systems Consultant</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0d1322;
+      --card: rgba(17, 24, 39, 0.72);
+      --card-hover: rgba(23, 33, 54, 0.9);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.4);
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-secondary: #818cf8;
+      --success: #34d399;
+      --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.16), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(129, 140, 248, 0.1), transparent);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--gradient);
+      color: #070b14;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+
+    .nav-cta:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 76px 0 64px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gradient);
+      color: #070b14;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    /* Trust / Credentials Strip */
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .trust-item span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 16px;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Pricing Section */
+    .pricing-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(17, 24, 39, 0.85) 100%);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      right: 22px;
+      background: var(--gradient);
+      color: #070b14;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-amount {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 12px 0 4px;
+      color: var(--text);
+    }
+
+    .price-amount span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .price-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .feature-list li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding-left: 22px;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .btn-card {
+      display: block;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg-elevated);
+      transition: all 0.2s;
+    }
+
+    .btn-card:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pricing-card.featured .btn-card {
+      background: var(--gradient);
+      color: #070b14;
+      border: none;
+      font-weight: 700;
+    }
+
+    /* Engineering Work / Open Source */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Business Details & Policies */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .info-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-table td:first-child {
+      color: var(--text-muted);
+      width: 42%;
+      font-weight: 500;
+    }
+
+    .info-table td:last-child {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .policy-item {
+      margin-bottom: 18px;
+    }
+
+    .policy-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-item h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .policy-item p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0 40px;
+      }
+      section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">MY</span>
+        <span>Mohit Yadav</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#work">Open Source</a>
+        <a href="#policies">Policies</a>
+        <a href="mailto:ymohit799057@gmail.com" class="nav-cta">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Available for Remote US &amp; Global B2B Engagements</span>
+      </div>
+      <h1>
+        Founding Engineer &amp; <span class="gradient-text">AI Systems Architect</span> for High-Velocity Startups
+      </h1>
+      <p class="hero-sub">
+        Independent software engineering consultant specializing in end-to-end MVP architecture, AI-powered desktop &amp; cloud applications, Go/Python backends, and Kubernetes infrastructure.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:ymohit799057@gmail.com?subject=Software%20Engineering%20Inquiry" class="btn-primary">
+          Start a Project &rarr;
+        </a>
+        <a href="https://github.com/mohityadav8" target="_blank" rel="noopener" class="btn-secondary">
+          GitHub (mohityadav8)
+        </a>
+        <a href="https://www.linkedin.com/in/mohit-yadav-6b2319305" target="_blank" rel="noopener" class="btn-secondary">
+          LinkedIn Profile
+        </a>
+      </div>
+
+      <div class="trust-bar">
+        <div class="trust-item">
+          <strong>Open-Source Contributor</strong>
+          <span>NVIDIA &amp; Kubescape Ecosystems</span>
+        </div>
+        <div class="trust-item">
+          <strong>0-to-1 MVP Delivery</strong>
+          <span>Desktop, Full-Stack &amp; AI Workflows</span>
+        </div>
+        <div class="trust-item">
+          <strong>B2B Export Compliant</strong>
+          <span>Milestone &amp; Retainer Billing (USD)</span>
+        </div>
+        <div class="trust-item">
+          <strong>Direct Communication</strong>
+          <span>IST / US Eastern Overlap Window</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-header">
+        <div class="section-eyebrow">Core Capabilities</div>
+        <h2>Engineering Services</h2>
+        <p>Focused technical execution for seed-stage startups and engineering teams needing production-grade software without agency overhead.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">&lt;/&gt;</div>
+          <h3>0-to-1 MVP &amp; Application Engineering</h3>
+          <p>Complete architecture and build of desktop (Windows/macOS) and web applications, video/media processing pipelines, user authentication, and billing integrations.</p>
+          <div class="tag-row">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">Go</span>
+            <span class="tag">FastAPI</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">AI</div>
+          <h3>AI Agents &amp; Multimodal Workflows</h3>
+          <p>Integration of LLM editing assistants, automated media analysis, metered credit systems, and GPU-accelerated inference pipelines with human-in-the-loop controls.</p>
+          <div class="tag-row">
+            <span class="tag">LLM Pipelines</span>
+            <span class="tag">GPU Runtimes</span>
+            <span class="tag">Model Serving</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">K8s</div>
+          <h3>Cloud, Kubernetes &amp; Reliability</h3>
+          <p>Custom Kubernetes operators, GPU fleet telemetry, automated CI/CD release workflows, and high-throughput backend infrastructure designed for low latency.</p>
+          <div class="tag-row">
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">Linux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="section-header">
+        <div class="section-eyebrow">Engagement Models</div>
+        <h2>Transparent Consulting Pricing</h2>
+        <p>Clear, milestone-backed pricing in USD. All engagements include direct repository commits, technical documentation, and weekly progress reports.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card pricing-card">
+          <div>
+            <h3>2-Week Sprint Milestone</h3>
+            <div class="price-amount">$1,000 <span>USD</span></div>
+            <p class="price-desc">Ideal for rapid prototyping, scoped feature delivery, or technical validation sprints.</p>
+            <ul class="feature-list">
+              <li>Dedicated 14-day engineering execution</li>
+              <li>Clean PRs pushed to your GitHub repo</li>
+              <li>Reproducible test build &amp; documentation</li>
+              <li>Written progress summary &amp; handoff</li>
+            </ul>
+          </div>
+          <a href="mailto:ymohit799057@gmail.com?subject=2-Week%20Sprint%20($1,000)" class="btn-card">Request Sprint</a>
+        </div>
+
+        <div class="card pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div>
+            <h3>Monthly Founding Engineer</h3>
+            <div class="price-amount">$2,000 <span>USD / mo</span></div>
+            <p class="price-desc">Dedicated 30-day technical ownership for startups building and launching their core MVP.</p>
+            <ul class="feature-list">
+              <li>Full-cycle MVP architecture &amp; build</li>
+              <li>AI, cloud storage &amp; API integrations</li>
+              <li>Weekly live syncs + daily async updates</li>
+              <li>14-day post-acceptance defect warranty</li>
+            </ul>
+          </div>
+          <a href="mailto:ymohit799057@gmail.com?subject=Monthly%20Retainer%20($2,000)" class="btn-card">Book Monthly Retainer</a>
+        </div>
+
+        <div class="card pricing-card">
+          <div>
+            <h3>Technical Advisory &amp; Audits</h3>
+            <div class="price-amount">$50 <span>USD / hr</span></div>
+            <p class="price-desc">Flexible on-demand engineering support for architecture reviews, debugging, or DevOps.</p>
+            <ul class="feature-list">
+              <li>Codebase &amp; security architecture review</li>
+              <li>Kubernetes &amp; GPU cluster optimization</li>
+              <li>Performance profiling &amp; bottleneck fixes</li>
+              <li>Billed transparently per approved hour</li>
+            </ul>
+          </div>
+          <a href="mailto:ymohit799057@gmail.com?subject=Hourly%20Advisory%20($50/hr)" class="btn-card">Schedule Advisory</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Open Source & Engineering Work -->
+    <section id="work">
+      <div class="section-header">
+        <div class="section-eyebrow">Track Record</div>
+        <h2>Selected Open-Source &amp; Systems Work</h2>
+        <p>Verified public engineering contributions across GPU infrastructure, developer tooling, and cloud-native security.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card project-card">
+          <div>
+            <div class="project-meta">NVIDIA / aicr &amp; nodewright</div>
+            <h3>GPU-Accelerated AI Runtime &amp; K8s Operators</h3>
+            <p>Contributed Go tooling for validated GPU-accelerated AI runtimes and Kubernetes node OS customization operators.</p>
+          </div>
+          <a href="https://github.com/mohityadav8" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;</a>
+        </div>
+
+        <div class="card project-card">
+          <div>
+            <div class="project-meta">Microsoft / vscode-python-environments</div>
+            <h3>Developer Tooling &amp; Environment Automation</h3>
+            <p>Contributed TypeScript improvements to VS Code's Python environment and package management extension ecosystem.</p>
+          </div>
+          <a href="https://github.com/mohityadav8" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;</a>
+        </div>
+
+        <div class="card project-card">
+          <div>
+            <div class="project-meta">Sievehouse / gpu-lens &amp; gpu-sentinel</div>
+            <h3>GPU Fleet Telemetry &amp; SLA Verification</h3>
+            <p>Built self-hosted Kubernetes GPU reliability intelligence correlating DCGM/Prometheus metrics with deterministic incident reports.</p>
+          </div>
+          <a href="https://github.com/mohityadav8" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Identity, Contact & Policies -->
+    <section id="policies">
+      <div class="section-header">
+        <div class="section-eyebrow">Compliance &amp; Terms</div>
+        <h2>Business Information &amp; Service Policies</h2>
+        <p>Official consultant details, billing terms, cancellation rules, and client confidentiality standards.</p>
+      </div>
+
+      <div class="compliance-grid">
+        <div class="card">
+          <h3>Business &amp; Contact Details</h3>
+          <table class="info-table">
+            <tr>
+              <td>Legal / Business Name</td>
+              <td>Mohit Yadav (Individual Consultant)</td>
+            </tr>
+            <tr>
+              <td>Service Category</td>
+              <td>Software Consultancy &amp; Development</td>
+            </tr>
+            <tr>
+              <td>Primary Email</td>
+              <td><a href="mailto:ymohit799057@gmail.com" style="color: var(--accent); text-decoration: none;">ymohit799057@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td>Operating Location</td>
+              <td>India (Serving International B2B Clients)</td>
+            </tr>
+            <tr>
+              <td>Accepted Payment</td>
+              <td>International Bank Transfer (USD ACH / Wire)</td>
+            </tr>
+            <tr>
+              <td>Verified Profiles</td>
+              <td>
+                <a href="https://github.com/mohityadav8" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">GitHub</a> &bull;
+                <a href="https://www.linkedin.com/in/mohit-yadav-6b2319305" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">LinkedIn</a>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="policy-item">
+            <h4>Terms of Service &amp; Delivery</h4>
+            <p>All software engineering services are governed by a written Services Agreement or Statement of Work (SOW). Deliverables are pushed directly to client-controlled repositories on agreed milestone schedules.</p>
+          </div>
+          <div class="policy-item">
+            <h4>Cancellation &amp; Refund Policy</h4>
+            <p>Either party may cancel upcoming unapproved service periods with written notice per the signed agreement. Completed and approved milestone fees are non-refundable; any unused advance for a cancelled period is refunded within 10 business days.</p>
+          </div>
+          <div class="policy-item">
+            <h4>Privacy &amp; Confidentiality Policy</h4>
+            <p>Client contact information, source code, credentials, and product specifications are treated as strictly confidential and are never shared with or sold to third parties.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Mohit Yadav. Independent Software Engineering &amp; AI Consulting.</div>
+      <div class="footer-links">
+        <a href="mailto:ymohit799057@gmail.com">ymohit799057@gmail.com</a>
+        <a href="https://github.com/mohityadav8" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohit-yadav-6b2319305" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
